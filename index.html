@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>슈퍼 코인 러너</title>
+<link rel="stylesheet" href="style.css"/>
+<!-- Supabase JS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="hud">
+  <span id="nickHud"></span>
+  <span>점수: <b id="sS">0</b></span>
+  <span>코인: <b id="sC">0</b></span>
+  <span>총코인: <b id="sT">0</b></span>
+  <span>최고: <b id="sH">0</b></span>
+</div>
+<div id="cW">
+  <canvas id="gc" width="1280" height="580"></canvas>
+
+  <!-- 로그인 -->
+  <div class="ov" id="oLogin">
+    <h1>⭐ 슈퍼 코인 러너</h1>
+    <p style="color:#ff0;font-size:13px;margin-bottom:10px;">닉네임으로 로그인하면 코인·의상이 저장돼요!</p>
+    <input type="text" id="nickInput" placeholder="닉네임 (2~10자)" maxlength="10"/>
+    <button class="btn gr" style="font-size:15px;margin-top:6px;" onclick="doLogin()">▶ 입장!</button>
+    <p style="margin-top:6px;color:#777;font-size:10px;">같은 닉네임으로 다시 오면 데이터가 남아 있어요</p>
+  </div>
+
+  <!-- 캐릭터 선택 -->
+  <div class="ov" id="oStart" style="display:none;">
+    <h1>⭐ 슈퍼 코인 러너</h1>
+    <p class="nick-badge" id="startNick"></p>
+    <p style="font-size:11px;color:#aaa;">캐릭터를 고르세요</p>
+    <div class="cgrid" id="charGrid"></div>
+    <!-- 월드 선택 -->
+    <div style="display:flex;gap:6px;margin:6px 0;">
+      <button id="btnWorldNorm" class="btn sel" onclick="setWorld('normal')">🌿 일반 월드</button>
+      <button id="btnWorldBeach" class="btn" onclick="setWorld('beach')">🌊 바닷가 월드</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+      <button class="btn gr" style="font-size:14px;" onclick="startGame()">▶ 시작!</button>
+      <button class="btn yl" onclick="openShop()">🛍 상점</button>
+      <button class="btn bl" onclick="openWardrobe()">👗 옷장</button>
+      <button class="btn" style="font-size:11px;" onclick="doLogout()">로그아웃</button>
+    </div>
+    <p style="margin-top:4px;font-size:9px;color:#777;">스페이스 / 위 방향키 / 클릭으로 점프</p>
+  </div>
+
+  <!-- 게임 오버 -->
+  <div class="ov" id="oOver" style="display:none;">
+    <h2 id="overTitle">💀 게임 오버!</h2>
+    <p id="overScore"></p>
+    <p id="overHigh" style="color:#ff0;font-size:12px;"></p>
+    <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center;">
+      <button class="btn gr" onclick="startGame()">🔄 다시 시작</button>
+      <button class="btn yl" onclick="openShop()">🛍 상점</button>
+      <button class="btn bl" onclick="goMain()">🏠 메인</button>
+    </div>
+  </div>
+
+  <!-- 옷장 -->
+  <div class="ov" id="oWardrobe" style="display:none;">
+    <h2>👗 옷장</h2>
+    <p id="wardrobeNick" style="color:#f9c;font-size:12px;margin-bottom:4px;"></p>
+    <p style="font-size:10px;color:#aaa;margin-bottom:6px;">내가 가진 아이템을 착용할 수 있어요</p>
+    <div class="wgrid" id="wardrobeGrid"></div>
+    <button class="btn" style="margin-top:8px;" onclick="closeWardrobe()">← 돌아가기</button>
+  </div>
+
+  <!-- 상점 -->
+  <div class="ov" id="oShop" style="display:none;">
+    <h2>🛍 의상 & 아이템 상점</h2>
+    <p id="shopCoins" style="color:#ff0;font-size:13px;margin-bottom:6px;"></p>
+    <div class="shop-tabs" id="shopTabs"></div>
+    <div class="sgrid" id="shopGrid"></div>
+    <p id="shopDesc" style="font-size:10px;color:#9cf;margin-top:4px;min-height:14px;"></p>
+    <button class="btn" style="margin-top:6px;" onclick="closeShop()">← 돌아가기</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
